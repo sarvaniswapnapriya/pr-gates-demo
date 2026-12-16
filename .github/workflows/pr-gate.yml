@@ -1,0 +1,29 @@
+name: PR quality gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  start-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kubeshop/setup-testkube@v1
+        with:
+          organization: ${{ secrets.TK_ORGANIZATION }}
+          environment: ${{ secrets.TK_ENVIRONMENT }}
+          token: ${{ secrets.TK_TOKEN }}
+
+      # Starts the entrypoint workflow. An AI Agent Trigger in Testkube
+      # fires when it succeeds, and the agent takes over from there.
+      - name: Start the gate
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          testkube run testworkflow pr-gate-entrypoint \
+            --config repo="$REPO_URL" \
+            --config pr="$PR_NUMBER" \
+            --config sha="$HEAD_SHA" \
+            -f

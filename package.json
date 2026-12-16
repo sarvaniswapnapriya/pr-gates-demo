@@ -1,0 +1,13 @@
+{
+  "name": "pr-gates-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny FAQ bot used to demo scope-based quality gates with Testkube",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/unit/answer.test.js",
+    "test:api": "node --test tests/api/server.test.js",
+    "eval": "node ai/eval.js"
+  },
+  "engines": { "node": ">=20" }
+}

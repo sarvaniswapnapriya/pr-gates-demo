@@ -1,0 +1,17 @@
+apiVersion: testworkflows.testkube.io/v1
+kind: TestWorkflow
+metadata:
+  name: pr-gate-entrypoint
+  labels:
+    purpose: pr-gate-entrypoint
+spec:
+  config:
+    repo:
+      type: string
+    pr:
+      type: string
+    sha:
+      type: string
+  steps:
+    - name: Record PR context
+      shell: 'echo "PR {{ config.pr }} in {{ config.repo }} at {{ config.sha }}"'

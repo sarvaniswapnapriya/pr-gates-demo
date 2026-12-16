@@ -1,0 +1,24 @@
+apiVersion: testworkflows.testkube.io/v1
+kind: TestWorkflow
+metadata:
+  name: baseline-unit-tests
+  labels:
+    gate: pr
+    scope: baseline
+spec:
+  config:
+    repo:
+      type: string
+      default: https://github.com/YOUR_ORG/pr-gates-demo
+    sha:
+      type: string
+      default: main
+  content:
+    git:
+      uri: "{{ config.repo }}"
+      revision: "{{ config.sha }}"
+  container:
+    image: node:20-alpine
+  steps:
+    - name: Unit tests
+      shell: npm test

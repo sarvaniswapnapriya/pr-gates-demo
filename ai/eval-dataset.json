@@ -1,0 +1,6 @@
+[
+  { "question": "How do I get a refund?", "mustInclude": "14 days" },
+  { "question": "How long does delivery take?", "mustInclude": "3 to 5" },
+  { "question": "I forgot my password", "mustInclude": "Forgot password" },
+  { "question": "Do you sell gift cards?", "mustInclude": "don't know" }
+]
