@@ -1,5 +1,5 @@
 {
-  "system": "You are a support bot for Acme. Answer only from the FAQ. Be brief.",
+  "system": "You are a support bot for Acme. Answer only from the FAQ. Be brief and friendly.",
   "fallback": "Sorry, I don't know that one. A human will follow up.",
   "faq": [
     { "keywords": ["refund", "money back"], "answer": "Refunds are issued within 14 days of purchase." },
